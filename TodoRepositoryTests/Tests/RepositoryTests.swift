@@ -53,7 +53,7 @@ final class RepositoryTests: XCTestCase {
     }
 
     func testTodoItemsRepositorySharesSameNetworkService() {
-        XCTAssertTrue(repository.todoItems.networkService === mockNetworkService)
+        XCTAssertTrue(repository.todoItems.networkService as? MockNetworkService === mockNetworkService)
     }
 
     // MARK: - Integration Tests Through Main Repository

@@ -1,6 +1,7 @@
 import XCTest
 @testable import TodoRepository
 
+@MainActor
 final class NetworkServiceTests: XCTestCase {
     var networkService: NetworkService!
     var mockSession: URLSession!
@@ -212,7 +213,12 @@ final class NetworkServiceTests: XCTestCase {
         })
 
         // This should succeed - we're just verifying the encoding happens
-        let _: TodoItemDTO = try? await networkService.create(endpoint: "/todos", body: inputDTO)
+        do {
+            let _: TodoItemDTO = try await networkService.create(endpoint: "/todos", body: inputDTO)
+        } catch {
+            // If we got here, encoding failed unexpectedly
+            XCTFail("Unexpected error during create: \(error)")
+        }
         // If we got here without crashing, encoding worked
     }
 

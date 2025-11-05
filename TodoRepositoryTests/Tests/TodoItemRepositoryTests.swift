@@ -194,8 +194,12 @@ final class TodoItemRepositoryTests: XCTestCase {
 
         // Verify item was NOT added to SwiftData since network failed
         let descriptor = FetchDescriptor<TodoItem>()
-        let cached = try modelContext.fetch(descriptor)
-        XCTAssertEqual(cached.count, 0, "Should not cache on network failure")
+        do {
+            let cached = try modelContext.fetch(descriptor)
+            XCTAssertEqual(cached.count, 0, "Should not cache on network failure")
+        } catch {
+            XCTFail("Unexpected error fetching from model context: \(error)")
+        }
     }
 
     func testAddItemRequestBody() async throws {
